@@ -1,0 +1,25 @@
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Secrets
+secrets/*
+!secrets/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
