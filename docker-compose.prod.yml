@@ -1,0 +1,32 @@
+services:
+  proxy:
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+  
+  app:
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    secrets:
+      - db_password
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+  
+  db:
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    secrets:
+      - db_password
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+
+  cache:
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt

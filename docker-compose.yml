@@ -23,7 +23,6 @@ services:
       DB_PORT: ${DB_PORT}
       DB_USER: ${DB_USER}
       DB_NAME: ${DB_NAME}
-      DB_PASSWORD: ${DB_PASSWORD}
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
     networks:
@@ -42,11 +41,10 @@ services:
       start_period: 15s
   
   db:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -59,7 +57,7 @@ services:
       start_period: 10s
   
   cache:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine
     networks:
       - private_net
     healthcheck:
