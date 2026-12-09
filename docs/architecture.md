@@ -1,5 +1,11 @@
 # Architecture technique — NovaCart
 
+[Architecture NovaCart](docs/architecture.png)
+
+L'application Flask appartient aux réseaux public_net et private_net.
+
+En production, seul Nginx publie un port sur la machine hôte.
+
 ## 1. Stack technique
 
 - Application : Python Flask
